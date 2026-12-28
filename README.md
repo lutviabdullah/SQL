@@ -1,109 +1,123 @@
-
 <div align="center">
 
 # 🍓 E-Commerce Sales Funnel Analysis
 
-*From Page View to Purchase — turning raw event data into actionable growth insights with PostgreSQL, Google Sheets & Looker Studio.*
+**From Page View to Purchase · PostgreSQL × Looker Studio**
 
 <p>
-  <img src="https://img.shields.io/badge/PostgreSQL-Analysis-D7C4F3?style=for-the-badge&logo=postgresql&logoColor=4A3F55" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Google_Sheets-Data_Staging-B8EBD0?style=for-the-badge&logo=googlesheets&logoColor=4A3F55" alt="Google Sheets" />
-  <img src="https://img.shields.io/badge/Looker_Studio-Interactive_Dashboard-F7B2CC?style=for-the-badge&logo=looker&logoColor=4A3F55" alt="Looker Studio" />
-  <img src="https://img.shields.io/badge/Visitors-5%2C000-B5D8FA?style=for-the-badge" alt="Visitors" />
-  <img src="https://img.shields.io/badge/Conversion-16.52%25-FFE2A8?style=for-the-badge" alt="Conversion" />
-</p>
-
-<p>
-  <a href="https://lookerstudio.google.com/reporting/15f93cb3-831e-4421-878b-ae1414df0bf8/page/HZ6FG">
-    <p align="center">
-  <img src="./dashboard-preview.jpeg" alt="E-Commerce Sales Funnel Dashboard Preview" width="90%" />
-</p>
+  <a href="https://github.com/lutviabdullah/SQL">
+    <img src="https://img.shields.io/badge/Repo-lutviabdullah%2FSQL-FADADD?style=for-the-badge&logo=github&logoColor=433A4D" alt="GitHub SQL"/>
+  </a>
+  <img src="https://img.shields.io/badge/PostgreSQL-E6E0F8?style=for-the-badge&logo=postgresql&logoColor=433A4D" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Looker_Studio-FCEEF5?style=for-the-badge&logo=looker&logoColor=433A4D" alt="Looker Studio"/>
+  <a href="https://lutviabdullah.github.io">
+    <img src="https://img.shields.io/badge/Portfolio-D4ECFC?style=for-the-badge&logo=githubpages&logoColor=433A4D" alt="Portfolio"/>
   </a>
 </p>
+
+<img src="https://img.shields.io/badge/Visitors-5%2C000-FADADD?style=flat-square&labelColor=433A4D" alt="Visitors"/>
+<img src="https://img.shields.io/badge/Conv._Rate-16.52%25-F7C6D9?style=flat-square&labelColor=433A4D" alt="Conversion Rate"/>
+<img src="https://img.shields.io/badge/Revenue-%2488.0K-E57373?style=flat-square&labelColor=433A4D" alt="Revenue"/>
+<img src="https://img.shields.io/badge/AOV-%24107-E6E0F8?style=flat-square&labelColor=433A4D" alt="AOV"/>
 
 </div>
 
 ---
 
-## Dashboard Preview
+## 🌸 Dashboard Preview
 
 <p align="center">
-  <img src="dashboard_preview.png" alt="E-Commerce Sales Funnel Looker Studio Dashboard" width="100%" />
+  <img src="./dashboard-preview.jpeg" alt="E-Commerce Sales Funnel Dashboard Preview" width="95%" />
 </p>
 
-> Interactive pastel dashboard built in Looker Studio featuring KPI scorecards, funnel drop-off bar visualization, dual-axis channel performance combo chart, heatmap summary table, channel efficiency matrix, and cross-filtering by traffic source.
+> *Interactive pastel-pink dashboard built in Looker Studio using aggregated funnel outputs from PostgreSQL.*
 
 ---
 
-## Funnel Flow Overview
+## 🎀 Key Metrics Overview
+
+| Metric | Value | Description |
+| :--- | :---: | :--- |
+| **Total Visitors** | `5,000` | Unique users at *Page View* stage |
+| **Conversion Rate** | `16.52%` | Overall *View → Purchase* conversion |
+| **Total Revenue** | `$88.0K` | Revenue generated across `826` purchases |
+| **AOV** | `$107` | Average Order Value |
+| **Avg. Journey** | `13.47` | Average time/journey metric to conversion |
+
+---
+
+## 🍓 Key Takeaways
+
+1. **Funnel Bottleneck:** The biggest drop occurs at **View → Cart (~69%)**, while **Payment → Purchase** stays strong (**91.88%**).
+2. **Channel Performance:**
+   * **`email`** converts best (**33.91%** conversion rate).
+   * **`organic`** leads volume (**343 orders** from **2,038 views**).
+   * **`paid_ads`** closes carts best (**56.98%** cart-to-purchase).
+3. **Growth Opportunity:** **`social`** (**6.93%** overall conversion) is not failing at checkout (**51.00% cart → buy**) — prioritize improving its **View → Cart (13.59%)** hook and landing page first.
+
+---
+
+## 📊 Channel Breakdown
+
+| Traffic Source | Views | Carts | Purchases |
+| :--- | :---: | :---: | :---: |
+| **`organic`** | `2,038` | `669` | `343` |
+| **`social`** | `1,472` | `200` | `102` |
+| **`paid_ads`** | `968` | `358` | `204` |
+| **`email`** | `522` | `326` | `177` |
+
+---
+
+## 🔄 Analysis Pipeline
 
 ```mermaid
 flowchart LR
-    A["Page View<br/>5,000 users"] --> B["Add to Cart<br/>~1.6K users"]
-    B --> C["Checkout Start<br/>~1.1K users"]
-    C --> D["Payment Info<br/>899 users"]
-    D --> E["Purchase<br/>826 users"]
+    A["📂 Raw Events<br/>user_events.csv"] --> B["🐘 SQL Queries<br/>e-commerce_funnel_analysis.sql"]
+    B --> C["📄 Aggregated CSVs<br/>01 – 05 Funnel Exports"]
+    C --> D["🌷 Dashboard<br/>Looker Studio Pastel Theme"]
 
-    style A fill:#D7C4F3,stroke:#B89EE3,color:#4A3F55
-    style B fill:#B5D8FA,stroke:#8EC1F2,color:#4A3F55
-    style C fill:#B8EBD0,stroke:#8ED8B2,color:#4A3F55
-    style D fill:#FFE2A8,stroke:#F2C775,color:#4A3F55
-    style E fill:#F7B2CC,stroke:#E88BAE,color:#4A3F55
+    classDef blush fill:#FCEEF5,stroke:#F7C6D9,stroke-width:1.5px,color:#433A4D
+    classDef lavender fill:#E6E0F8,stroke:#B8A8E8,stroke-width:1.5px,color:#433A4D
+    classDef pink fill:#FADADD,stroke:#E57373,stroke-width:1.5px,color:#433A4D
+    classDef mint fill:#C9F2E3,stroke:#76C7AC,stroke-width:1.5px,color:#433A4D
+
+    class A blush
+    class B lavender
+    class C mint
+    class D pink
 ```
 
-*(Note: `Add to Cart` and `Checkout Start` display Looker Studio compact labels from `funnel_long`; sum of channel-level carts in `03_source` is `1,553`.)*
+---
+
+## 🗂️ Repository Structure
+
+```text
+SQL/
+├── e-commerce_funnel_analysis.sql                      # Main PostgreSQL funnel queries
+├── user_events.csv                                     # Raw e-commerce event dataset
+├── 01_funnel_unique_user.csv                           # Unique users per funnel stage
+├── 02_conversion_rate.csv                              # Stage-to-stage conversion rates
+├── 03_source_funnel.csv                                # Funnel performance by traffic source
+├── 04_time_to_convrsion.csv                            # Time-to-conversion metrics
+├── 05_revenue_metrics.csv                              # Revenue & AOV summary
+├── Funnel E-Commerce Analysis - 05_Revenue_Metrics.csv # Exported revenue sheet
+├── dashboard-preview.jpeg                              # Pastel pink dashboard preview
+└── README.md                                           # Project documentation 🍓
+```
 
 ---
 
-## Executive KPI Snapshot
+## 🚀 How to Reproduce
 
-| Metric | Value | Note |
-| :--- | :---: | :--- |
-| **Total Visitors** | **5,000** | Unique users entering at Page View |
-| **Total Purchases** | **826** | Completed orders |
-| **Overall Conversion Rate** | **16.52%** | Visitors who completed a purchase |
-| **Total Revenue** | **$87,975.11** | Gross revenue (~$17.60 revenue per visitor) |
-| **Average Order Value (AOV)** | **$106.51** | Average spend per completed order |
-| **Avg. Journey Time** | **13.47 min** | Average time from first view to purchase |
-| **Payment → Purchase Rate** | **91.88%** | 826 out of 899 users completed payment |
+1. Load `user_events.csv` into a PostgreSQL table named **`user_events`**.
+2. Open and run `e-commerce_funnel_analysis.sql` in pgAdmin (or any SQL client).
+3. Export each query result (`01` through `05`) as CSV.
+4. Connect the CSVs to Looker Studio to recreate the dashboard shown in `dashboard-preview.jpeg`.
 
 ---
 
-## Channel Performance Breakdown
+<div align="center">
 
-| Traffic Source | Views | Traffic Share | Carts | Purchases | Order Share | Cart Rate (%) | Conv. Rate (%) | Cart → Buy (%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`organic`** | 2,038 | 40.8% | 669 | 343 | 41.5% | 32.83% | 16.83% | 51.27% |
-| **`paid_ads`** | 968 | 19.4% | 358 | 204 | 24.7% | 36.98% | 21.07% | **56.98%** |
-| **`email`** | 522 | 10.4% | 326 | 177 | 21.4% | **62.45%** | **33.91%** | 54.29% |
-| **`social`** | 1,472 | 29.4% | 200 | 102 | 12.3% | 13.59% | 6.93% | 51.00% |
-| **Total (summed)** | **5,000** | **100%** | **1,553** | **826** | **100%** | **31.06%** | **16.52%** | **53.19%** |
+<sub>Made with 🍓 & pastel pink vibes by <b><a href="https://github.com/lutviabdullah">Lutvi Abdullah</a></b></sub>
 
----
-
-## Key Takeaways & Recommendations
-
-1. **Fix the Early Bottleneck (`Page View → Add to Cart`):** The steepest drop occurs right after landing (~68.9% drop based on channel-level cart counts), whereas checkout and payment flow smoothly (**91.88%** conversion from `Payment Info` to `Purchase`). Focus UX experiments on product page clarity, trust signals, and CTA placement.
-2. **Double Down on High-Intent Channels:** **`email`** converts nearly **4.9×** better than **`social`** (**33.91%** vs **6.93%**) with a **62.45%** cart rate — growing email capture and lifecycle campaigns offers high ROI. **`organic`** remains the primary volume engine (**343** orders, **41.5%** share), while **`paid_ads`** excels at closing carts (**56.98%**).
-3. **Optimize `social` Top-of-Funnel, Not Checkout:** Once **`social`** visitors add an item to cart, they buy at **51.00%** — virtually identical to **`organic`** (**51.27%**). The bottleneck is low view-to-cart intent (**13.59%**). Improving audience targeting and ad-to-landing-page alignment to match `organic`'s **16.83%** conversion rate could add roughly **~146 orders** (~**$15.5K** in revenue at the same **$106.51** AOV).
-
----
-
-## Data Pipeline & Datasets
-
-Data outputs from PostgreSQL funnel queries are staged as separate tabs inside Google Sheets (`funnel_data`) and connected cleanly to Looker Studio:
-
-* `funnel_long` — Long-format funnel stages (`stage_names`, `stage_order`, `users`) for sequential charting
-* `01_funnel` — Aggregated user counts per funnel stage
-* `02_conversion` — Stage-to-stage and overall conversion rates
-* `03_source` — Views, carts, purchases, and conversion metrics segmented by `traffic_source`
-* `04_time` — Time-to-conversion metrics (including average total journey duration)
-* `05_revenue` — Executive KPIs: total visitors, buyers, total revenue, revenue per visitor, and AOV
-
----
-
-## Author
-
-**Lutvi Abdullah**
-* GitHub: [@lutviabdullah](https://github.com/lutviabdullah)
-* Repository: [lutviabdullah/SQL](https://github.com/lutviabdullah/SQL)
+</div>
