@@ -15,7 +15,9 @@
 
 <p>
   <a href="https://lookerstudio.google.com/reporting/15f93cb3-831e-4421-878b-ae1414df0bf8/page/HZ6FG">
-    <img src="https://img.shields.io/badge/%E2%9C%A8_Open_Live_Dashboard-Looker_Studio-F7B2CC?style=for-the-badge" alt="Live Dashboard" />
+    <p align="center">
+  <img src="./dashboard-preview.jpeg" alt="E-Commerce Sales Funnel Dashboard Preview" width="90%" />
+</p>
   </a>
 </p>
 
